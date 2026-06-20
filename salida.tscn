@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://c5krtgeobs6jp"]
+
+[ext_resource type="Texture2D" uid="uid://bikpvo18jcsko" path="res://puerta-removebg-preview.png" id="1_0xb47"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5y13o"]
+size = Vector2(142, 140.5)
+
+[node name="Node2D" type="Area2D" unique_id=372443229]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1148724458]
+position = Vector2(171, 114)
+shape = SubResource("RectangleShape2D_5y13o")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=466056467]
+position = Vector2(169.875, 101.375)
+scale = Vector2(0.5877778, 0.5566667)
+texture = ExtResource("1_0xb47")

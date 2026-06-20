@@ -1,0 +1,66 @@
+[gd_scene load_steps=9 format=3 uid="uid://dkw3tvhwkpsqw"]
+
+[ext_resource type="Texture2D" uid="uid://dyfnm05troamg" path="res://sprites.png" id="1_8b84y"]
+[ext_resource type="Script" uid="uid://e0nsjw3nlk1b" path="res://personaje_02.gd" id="1_fdelm"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1l5rd"]
+atlas = ExtResource("1_8b84y")
+region = Rect2(860, 0, 430, 920)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1pleo"]
+atlas = ExtResource("1_8b84y")
+region = Rect2(0, 0, 430, 920)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fdelm"]
+atlas = ExtResource("1_8b84y")
+region = Rect2(430, 0, 430, 920)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s0kp0"]
+atlas = ExtResource("1_8b84y")
+region = Rect2(430, 0, 430, 920)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_s0kp0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1l5rd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1pleo")
+}],
+"loop": true,
+"name": &"correr",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fdelm")
+}],
+"loop": true,
+"name": &"quieto",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s0kp0")
+}],
+"loop": true,
+"name": &"salto",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1di7q"]
+size = Vector2(151.5, 134.5)
+
+[node name="personaje_02" type="CharacterBody2D"]
+script = ExtResource("1_fdelm")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(80.5, 138.75)
+scale = Vector2(0.332558, 0.267935)
+sprite_frames = SubResource("SpriteFrames_s0kp0")
+animation = &"correr"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(74, 142.75)
+shape = SubResource("RectangleShape2D_1di7q")

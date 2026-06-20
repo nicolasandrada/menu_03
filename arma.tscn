@@ -1,0 +1,146 @@
+[gd_scene format=3 uid="uid://d38ikvf6yriaj"]
+
+[ext_resource type="Script" uid="uid://b6ss7yjofc14t" path="res://objeto.gd" id="1_uya3a"]
+[ext_resource type="Texture2D" uid="uid://jirdlypj3qap" path="res://objeto 1.png" id="2_47or8"]
+[ext_resource type="Texture2D" uid="uid://cdignwjnioydw" path="res://objeto 2 real.png" id="3_wlgde"]
+[ext_resource type="Texture2D" uid="uid://bs1cm5qdqqf7i" path="res://objeto 3.png" id="4_bmbf3"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_47or8"]
+radius = 78.3135
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bulvi"]
+atlas = ExtResource("2_47or8")
+region = Rect2(0, 0, 500, 500)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8pcjl"]
+atlas = ExtResource("2_47or8")
+region = Rect2(0, 0, 500, 500)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uwfed"]
+atlas = ExtResource("3_wlgde")
+region = Rect2(0, 0, 500, 500)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wkig6"]
+atlas = ExtResource("3_wlgde")
+region = Rect2(0, 0, 500, 500)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4l2lp"]
+atlas = ExtResource("4_bmbf3")
+region = Rect2(0, 0, 500, 500)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_26asd"]
+atlas = ExtResource("4_bmbf3")
+region = Rect2(0, 0, 500, 500)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xualu"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bulvi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8pcjl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uwfed")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wkig6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4l2lp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_26asd")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": true,
+"name": &"new_animation",
+"speed": 5.0
+}]
+
+[sub_resource type="Animation" id="Animation_47or8"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(232, 131)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-0.8848819]
+}
+
+[sub_resource type="Animation" id="Animation_wlgde"]
+resource_name = "mov_estrella"
+length = 4.0
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.4, 3.9333334),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(232, 131), Vector2(247, -198.99994), Vector2(232.00002, 146.00003)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 3.9333334),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-0.8848819, 0.74351025]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_bmbf3"]
+_data = {
+&"RESET": SubResource("Animation_47or8"),
+&"mov_estrella": SubResource("Animation_wlgde")
+}
+
+[node name="Area2D" type="Area2D" unique_id=1822350923]
+script = ExtResource("1_uya3a")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1851253432]
+position = Vector2(232, 129)
+shape = SubResource("CircleShape2D_47or8")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=889381069]
+position = Vector2(232, 131)
+rotation = -0.8848819
+scale = Vector2(0.349, 0.339)
+sprite_frames = SubResource("SpriteFrames_xualu")
+frame = 1
+frame_progress = 0.5104515
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=717039557]
+libraries/ = SubResource("AnimationLibrary_bmbf3")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
